@@ -5,8 +5,8 @@ from math import *
 from scipy.integrate import odeint
 # parametros iniciais (0.1 é valor não determinado ainda)
 
-k = 20
-deformacao = 0.1
+k = 100
+deformacao = 0.7
 
 r = 0.008 # bolinha de gude
 m = 0.008
@@ -55,6 +55,29 @@ x_lista = odeint_lista[:, 0]
 y_lista = odeint_lista[:, 1]
 
 plt.plot(x_lista, y_lista)
+plt.title('Altura x Distância')
+plt.axis('equal')
+plt.grid(True)
+plt.show()
+
+# validação do k
+
+lista_k = np.arange(50, 175, 25)
+for k in lista_k:
+    v0 = (k / deformacao) ** 0.5
+    x0 = 0
+    y0 = 0
+    vx0 = v0 * (cos(radians(a0)))
+    vy0 = v0 * (sin(radians(a0)))
+    valores0 = [x0, y0, vx0, vy0]
+    odeint_lista = odeint(modelo, valores0, t_lista)
+    x_lista = odeint_lista[:, 0]
+    y_lista = odeint_lista[:, 1]
+
+    plt.plot(x_lista, y_lista, label = f'k = {k}')
+    plt.legend()
+
+plt.title('Altura x Distância')
 plt.axis('equal')
 plt.grid(True)
 plt.show()
